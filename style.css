@@ -1,0 +1,339 @@
+/* ---------- Grundwerte ---------- */
+:root {
+  --bg: #ffffff;
+  --text: #1c2226;
+  --muted: #7d848a;
+  --line: #cdd2d8;
+  --accent: #3a4d6e;        /* Abendblau */
+  --accent-soft: #eef0f5;
+
+  --font-text: "Lucida Console", "Lucida Sans Typewriter", Monaco, Menlo, Consolas, monospace;
+  --font-ui: Tahoma, Verdana, "Segoe UI", sans-serif;
+
+  --nav-width: 13rem;
+  --content-width: 40rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Kopfzeile oben rechts ---------- */
+.topbar {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  display: flex;
+  gap: 1.5rem;
+}
+.topbar .name { color: var(--muted); }
+.topbar .lang a, .topbar .lang span { color: var(--text); text-decoration: none; }
+.topbar .lang .current { font-weight: bold; }
+.topbar .lang .disabled { color: var(--muted); }
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  max-width: calc(var(--nav-width) + var(--content-width) + 8rem);
+  padding: 1.5rem 2rem 4rem;
+  gap: 4rem;
+}
+
+/* ---------- Navigation ---------- */
+nav.side {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+nav.side ul { list-style: none; margin: 0; padding: 0; }
+nav.side li { margin: 0 0 0.25rem; }
+nav.side a {
+  color: var(--text);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  padding-left: 0.6rem;
+  margin-left: -0.75rem;
+}
+nav.side a:hover { color: var(--accent); }
+nav.side a.active { border-left-color: var(--accent); color: var(--accent); }
+
+/* ---------- Inhalt ---------- */
+main { max-width: var(--content-width); padding-top: 4.5rem; }
+
+section { padding-bottom: 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: none; }
+
+h2, h3 {
+  font-family: var(--font-ui);
+  font-weight: bold;
+  line-height: 1.3;
+}
+h2 { font-size: 1.15rem; margin: 0 0 1.75rem; letter-spacing: 0.01em; }
+h3 { font-size: 0.95rem; margin: 2.25rem 0 0.6rem; color: var(--accent); }
+h2 + h3 { margin-top: 0; }
+
+p { margin: 0 0 0.9rem; }
+
+/* ---------- Home ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.portrait {
+  width: 7.5rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+}
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  font-family: var(--font-ui);
+}
+
+/* ---------- Listen mit Jahreszahl (Stationen, Publikationen) ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.55rem 0;
+}
+.timeline .when { color: var(--muted); white-space: nowrap; }
+
+.year-group { margin-bottom: 1.75rem; }
+.year-group h3 { margin: 0 0 0.6rem; color: var(--muted); }
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs li { margin: 0 0 0.9rem; padding-left: 1rem; text-indent: -1rem; overflow-wrap: anywhere; }
+
+/* ---------- Lehrveranstaltungen ---------- */
+.course { margin: 0 0 1.25rem; }
+.course .title { font-weight: bold; }
+.course .meta { color: var(--muted); }
+.course details { margin-top: 0.3rem; }
+.course summary { cursor: pointer; color: var(--accent); font-family: var(--font-ui); font-size: 0.85rem; }
+.course details p { margin-top: 0.6rem; }
+
+/* ---------- Impressum ---------- */
+footer { color: var(--muted); font-size: 0.8rem; }
+footer h2 { color: var(--text); font-size: 1rem; }
+
+.todo { background: #fff3b0; color: #5a4a00; padding: 0 0.2em; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 760px) {
+  .topbar { position: static; justify-content: space-between; padding: 1rem 1.25rem 0; }
+  .layout { display: block; padding: 0 1.25rem 3rem; }
+  nav.side {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 0;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+  nav.side ul { display: flex; gap: 1.25rem; white-space: nowrap; }
+  nav.side a { border-left: none; padding-left: 0; margin-left: 0; }
+  nav.side a.active { text-decoration: underline; text-underline-offset: 0.35em; }
+  main { padding-top: 0; }
+  html { scroll-padding-top: 4rem; }
+  .intro { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Semester unter „Aktuelle“ / „Vergangene“ */
+h4 {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--muted);
+  margin: 1.75rem 0 0.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+h3 + h4 { margin-top: 0.75rem; }
+
+/* Ein-/Ausklappen */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  width: fit-content;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1em;
+  font-weight: bold;
+}
+details[open] > summary::before { content: "–"; }
+details > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+details.more { margin: 0 0 0.9rem; }
+details.more[open] > summary { margin-bottom: 0.9rem; }
+section > details.more > summary { margin-top: 0.4rem; }
+details.more .timeline { margin-top: 0; }
+
+/* Navigation fest oben links, Text mittig, Name/Sprache oben rechts */
+.topbar {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+}
+.layout { display: block; max-width: none; padding: 0 2rem 4rem; }
+nav.side {
+  position: fixed;
+  top: 1.5rem;
+  left: 2rem;
+  width: var(--nav-width);
+}
+main {
+  padding-top: 4.5rem;
+  /* mittig – aber nie unter die Navigation rutschen */
+  margin-left: max(calc(var(--nav-width) + 2rem), calc((100% - var(--content-width)) / 2));
+  margin-right: auto;
+}
+@media (max-width: 760px) {
+  .topbar { position: static; justify-content: space-between; padding: 1rem 1.25rem 0; }
+  .layout { padding: 0 1.25rem 3rem; }
+  nav.side { position: sticky; top: 0; left: auto; width: auto; padding-top: 0.75rem; }
+  main { margin-left: 0; padding-top: 0; }
+}
+
+/* Projekte als aufklappbare Liste */
+.project-list { border-top: 1px solid var(--line); }
+details.project { border-bottom: 1px solid var(--line); }
+details.project > summary {
+  display: block;
+  width: auto;
+  padding: 0.8rem 0;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--text);
+}
+details.project > summary::before { color: var(--accent); width: 1.4em; }
+details.project > summary:hover { color: var(--accent); text-decoration: none; }
+details.project[open] > summary { color: var(--accent); }
+details.project > p { padding-left: 1.4em; }
+details.project > p:last-child { padding-bottom: 0.6rem; }
+
+/* Hintergrund: Bild hinter Milchglas (ganzer Bildschirm, kein Textstreifen)
+   Bild austauschbar: hintergrund.jpg (weichgezeichnet, entsättigt) */
+:root { --strip-pad: 3.5rem; }
+body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(240, 244, 246, 0.62), rgba(240, 244, 246, 0.62)),
+    #d9dde3 url(hintergrund.jpg) center / cover;
+  background-attachment: fixed;
+}
+.layout { padding-bottom: 0; }
+main {
+  max-width: calc(var(--content-width) + 2 * var(--strip-pad));
+  padding: 4.5rem var(--strip-pad) 3rem;
+  min-height: 100vh;
+  margin-left: max(calc(var(--nav-width) + 3rem), calc((100% - var(--content-width) - 2 * var(--strip-pad)) / 2));
+}
+@media (max-width: 760px) {
+  body { background: var(--bg); }
+  main { padding: 0; min-height: 0; }
+}
+
+/* Trennlinien: auf dem Milchglas weiß (nur große Bildschirme; mobil bleibt grau) */
+@media (min-width: 761px) {
+  :root { --line: rgba(255, 255, 255, 0.35); }
+  nav.side a.active { border-left-color: rgba(255, 255, 255, 0.35); }
+}
+
+/* Porträt */
+img.portrait { display: block; height: auto; border: none; background: none; }
+/* Porträt etwas kleiner */
+.intro { grid-template-columns: 6rem minmax(0, 1fr); }
+.portrait { width: 6rem; }
+@media (max-width: 760px) { .intro { grid-template-columns: 1fr; } }
+img.portrait { aspect-ratio: auto; }
+
+/* Jahreszahlen im Publikationsverzeichnis in der Akzentfarbe */
+.year-group h3 { color: var(--accent); }
+
+/* Lehre: Hinweis, wenn es keine aktuellen Veranstaltungen gibt */
+p.none { color: var(--muted); font-style: italic; margin-bottom: 2rem; }
+h3 + h4, h3 + p.none { margin-top: 0.5rem; }
+
+/* Impressum standardmäßig eingeklappt */
+details.impressum > summary {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+details.impressum > summary::before { color: var(--accent); }
+
+
+/* Impressum / Datenschutz */
+footer h3 { color: var(--text); font-size: 0.85rem; margin: 2rem 0 0.8rem; }
+footer p b { font-family: var(--font-ui); font-weight: bold; color: var(--text); }
+footer { color: #4f565d; }
+details.dse { margin-top: 1.5rem; }
+details.dse > summary { font-family: var(--font-ui); font-size: 0.85rem; font-weight: bold; color: var(--text); margin-bottom: 0.8rem; }
+details.dse > summary::before { color: var(--accent); }
+
+/* Linie vor dem Impressum (wie zwischen den Rubriken) */
+section:last-of-type { margin-bottom: 0; }
+footer { border-top: 1px solid var(--line); padding-top: 3rem; }
+
+/* Linien zwischen den Projekten: kürzer und blasser als die Rubrik-Trennlinien */
+@media (min-width: 761px) {
+  .project-list { border-top: none; }
+  details.project {
+    border-bottom: none;
+    background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3))
+                no-repeat left 1.4em bottom / 70% 1px;
+  }
+}
+
+/* Verweise aus den Projekten ins Publikationsverzeichnis */
+a.pub-ref { text-decoration-style: dotted; }
+.pubs li:target {
+  animation: pub-highlight 2.5s ease-out;
+  border-radius: 2px;
+}
+@keyframes pub-highlight {
+  0%, 40% { background: rgba(255, 255, 255, 0.75); }
+  100%    { background: transparent; }
+}
