@@ -269,13 +269,39 @@ main {
   margin-left: max(calc(var(--nav-width) + 3rem), calc((100% - var(--content-width) - 2 * var(--strip-pad)) / 2));
 }
 @media (max-width: 760px) {
-  body { background: var(--bg); }
-  main { padding: 0; min-height: 0; }
+  /* Mobil: feststehende Hintergrundbilder (background-attachment: fixed)
+     funktionieren auf dem iPhone nicht – daher eine eigene, feste Ebene. */
+  body { background: none; }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(rgba(240, 244, 246, 0.62), rgba(240, 244, 246, 0.62)),
+      #d9dde3 url(hintergrund.jpg) center / cover;
+  }
+  main { padding: 0; min-height: 0; margin-left: 0; max-width: none; }
+  /* Navigationsleiste oben ebenfalls als Milchglas */
+  nav.side {
+    background: rgba(240, 244, 246, 0.8);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
 }
 
-/* Trennlinien: auf dem Milchglas weiß (nur große Bildschirme; mobil bleibt grau) */
+/* Trennlinien: auf dem Milchglas weiß */
+:root { --line: rgba(255, 255, 255, 0.35); }
 @media (min-width: 761px) {
-  :root { --line: rgba(255, 255, 255, 0.35); }
   nav.side a.active { border-left-color: rgba(255, 255, 255, 0.35); }
 }
 
