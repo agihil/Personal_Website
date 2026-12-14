@@ -287,11 +287,14 @@ main {
       #d9dde3 url(hintergrund.jpg) center / cover;
   }
   main { padding: 0; min-height: 0; margin-left: 0; max-width: none; }
-  /* Navigationsleiste oben ebenfalls als Milchglas */
+  /* Name oben ausblenden, nur DE | EN rechts */
+  .topbar { justify-content: flex-end; }
+  .topbar .name { display: none; }
+  /* Navigationsleiste oben: zartes, transparentes Weiß */
   nav.side {
-    background: rgba(240, 244, 246, 0.8);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     margin-left: -1.25rem;
     margin-right: -1.25rem;
     padding-left: 1.25rem;
